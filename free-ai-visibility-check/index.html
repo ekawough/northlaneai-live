@@ -150,7 +150,7 @@
   <div class="stack" style="gap:20px"><h1>See if ChatGPT and Google recommend your business.</h1>
     <p class="lede">We ask Google, ChatGPT, Gemini and Perplexity the questions your customers ask. You see who gets named, where you're missing, and the three fixes that matter most.</p>
     <ul class="ticks"><li><span>20 real customer questions tested in Google and 3 AI tools</span></li><li><span>Who gets named for each one: you or a competitor</span></li><li><span>A Google Business Profile and listings check</span></li><li><span>Your top 3 fixes, in the order we'd do them</span></li></ul></div>
-  <form class="intake" method="post" data-live="0">
+  <form class="intake" method="post" action="https://api.web3forms.com/submit" data-live="1">
   <div class="lbl">Get your free check</div>
   <label>Your name<input name="name" autocomplete="name" required></label>
   <label>Business name<input name="business" autocomplete="organization" required></label>
@@ -160,12 +160,13 @@
   <label>Email<input name="email" type="email" autocomplete="email" required></label>
   <label>Phone (optional)<input name="phone" type="tel" autocomplete="tel"></label>
   <input type="hidden" name="source"><input type="hidden" name="landing_page"><input type="hidden" name="referrer">
-  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+  <input type="hidden" name="access_key" value="1150fe30-40ef-4de0-83ed-5bfc3d101df9"><input type="hidden" name="subject" value="New free AI visibility check request"><input type="hidden" name="from_name" value="NorthLane AI website">
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
   <button class="btn btn-primary" type="submit">Send me my free check</button>
-  <p class="formnote">Free. No contract, no card. We'll only use this to send your results. <a href="/privacy/">Privacy policy</a>.</p><p class="formnote"><span class="ph">[Form not connected yet: set FORM_ACTION in build.py]</span></p>
+  <p class="formnote">Free. No contract, no card. We'll only use this to send your results. <a href="/privacy/">Privacy policy</a>.</p>
   <p class="formmsg" role="status" hidden></p>
 </form>
-<script>(function(){var f=document.querySelector("form.intake");if(!f)return;try{var q=new URLSearchParams(location.search),s=sessionStorage;f.source.value=(q.get("src")||"direct").slice(0,80);f.landing_page.value=(s.nl_land||location.pathname).slice(0,200);f.referrer.value=(s.nl_ref||"").slice(0,200)}catch(e){}f.addEventListener("submit",function(e){if(f.dataset.live==="1")return;e.preventDefault();var m=f.querySelector(".formmsg");m.hidden=false;m.textContent="Preview only: this form isn't connected yet, so nothing was sent.";});})();</script>
+<script>(function(){var f=document.querySelector("form.intake");if(!f)return;try{var q=new URLSearchParams(location.search),s=sessionStorage;f.source.value=(q.get("src")||"direct").slice(0,80);f.landing_page.value=(s.nl_land||location.pathname).slice(0,200);f.referrer.value=(s.nl_ref||"").slice(0,200)}catch(e){}f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".formmsg"),b=f.querySelector("button[type=submit]");m.hidden=false;if(f.dataset.live!=="1"){m.textContent="Preview only: this form isn't connected yet, so nothing was sent.";return}b.disabled=true;m.textContent="Sending...";fetch(f.action,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){if(j&&j.success){f.reset();m.textContent="Got it. We'll run your check and email you the results."}else{throw 0}}).catch(function(){b.disabled=false;m.textContent="That didn't send. Please try again, or email ekawough@gmail.com."});});})();</script>
 </div></section>
 <section class="band alt"><div class="wrap">
   <div class="head"><h2>A one-page scorecard you can read in two minutes</h2><p class="lede">This is the format. Your report uses your business, your area and your real results.</p></div>
