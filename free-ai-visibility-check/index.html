@@ -101,7 +101,7 @@
      "name": "How long does it take?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "2 business days. You get the results on a 20-minute call or as a short video."
+      "text": "If you give us your website, its scorecard shows on this page a few seconds after you send the form. The full check, with the 20 customer questions and your Google listing, comes by email within 2 business days. You get those results on a 20-minute call or as a short video."
      }
     }
    ]
@@ -150,7 +150,7 @@
   <div class="stack" style="gap:20px"><h1>See if ChatGPT and Google recommend your business.</h1>
     <p class="lede">We ask Google, ChatGPT, Gemini and Perplexity the questions your customers ask. You see who gets named, where you're missing, and the three fixes that matter most.</p>
     <ul class="ticks"><li><span>20 real customer questions tested in Google and 3 AI tools</span></li><li><span>Who gets named for each one: you or a competitor</span></li><li><span>A Google Business Profile and listings check</span></li><li><span>Your top 3 fixes, in the order we'd do them</span></li></ul></div>
-  <form class="intake" method="post" action="https://api.web3forms.com/submit" data-live="1">
+  <div class="intake-wrap"><form class="intake" method="post" action="https://api.web3forms.com/submit" data-live="1">
   <div class="lbl">Get your free check</div>
   <label>Your name<input name="name" autocomplete="name" required></label>
   <label>Business name<input name="business" autocomplete="organization" required></label>
@@ -163,10 +163,28 @@
   <input type="hidden" name="access_key" value="1150fe30-40ef-4de0-83ed-5bfc3d101df9"><input type="hidden" name="subject" value="New free AI visibility check request"><input type="hidden" name="from_name" value="NorthLane AI website">
   <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
   <button class="btn btn-primary" type="submit">Send me my free check</button>
-  <p class="formnote">Free. No contract, no card. We'll only use this to send your results. <a href="/privacy/">Privacy policy</a>.</p>
+  <p class="formnote">Free. No contract, no card. Add your website and its scorecard shows here right away. We'll only use this to send your results. <a href="/privacy/">Privacy policy</a>.</p>
   <p class="formmsg" role="status" hidden></p>
 </form>
-<script>(function(){var f=document.querySelector("form.intake");if(!f)return;try{var q=new URLSearchParams(location.search),s=sessionStorage;f.source.value=(q.get("src")||"direct").slice(0,80);f.landing_page.value=(s.nl_land||location.pathname).slice(0,200);f.referrer.value=(s.nl_ref||"").slice(0,200)}catch(e){}f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".formmsg"),b=f.querySelector("button[type=submit]");m.hidden=false;if(f.dataset.live!=="1"){m.textContent="Preview only: this form isn't connected yet, so nothing was sent.";return}b.disabled=true;m.textContent="Sending...";fetch(f.action,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){if(j&&j.success){f.reset();m.textContent="Got it. We'll run your check and email you the results."}else{throw 0}}).catch(function(){b.disabled=false;m.textContent="That didn't send. Please try again, or email ekawough@gmail.com."});});})();</script>
+<div class="scorecard" aria-live="polite" hidden></div></div>
+<script>(function(){var f=document.querySelector("form.intake");if(!f)return;
+try{var q=new URLSearchParams(location.search),s=sessionStorage;f.source.value=(q.get("src")||"direct").slice(0,80);f.landing_page.value=(s.nl_land||location.pathname).slice(0,200);f.referrer.value=(s.nl_ref||"").slice(0,200)}catch(e){}
+var CHECK="https://northlane-check.ethan-a8f.workers.dev/check",card=document.querySelector(".scorecard");
+function el(t,c,x){var n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n}
+function showCard(site){if(!CHECK||!card||!site)return;card.hidden=false;card.textContent="";card.appendChild(el("p","sc-wait","Checking "+site+" now. This takes a few seconds."));
+fetch(CHECK,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:site})}).then(function(r){return r.json()}).then(function(j){card.textContent="";
+if(!j||!j.ok){card.appendChild(el("p","sc-wait",(j&&j.error)||"We could not check that site automatically. We will check it by hand."));return}
+card.appendChild(el("h2","sc-title","Your website scorecard"));
+card.appendChild(el("p","sc-score",j.score.passed+" of "+j.score.checked+" checks passed"));
+card.appendChild(el("p","sc-url",j.url));
+var ul=el("ul","sc-list");j.checks.forEach(function(c){var li=el("li","sc-"+c.result);li.appendChild(el("span","sc-tag",c.result==="pass"?"Pass":c.result==="fix"?"Fix":"Not checked"));var d=el("div");d.appendChild(el("b",null,c.label));d.appendChild(el("span","sc-detail",c.detail));if(c.result!=="pass")d.appendChild(el("span","sc-why",c.why));li.appendChild(d);ul.appendChild(li)});card.appendChild(ul);
+card.appendChild(el("p","sc-note","This is the website half, checked automatically from what your site shows the public. The full check, where we ask Google, ChatGPT, Gemini and Perplexity your customers' questions and look at your Google listing, comes by email within 2 business days."));
+card.scrollIntoView({behavior:"smooth",block:"start"})}).catch(function(){card.textContent="";card.appendChild(el("p","sc-wait","We could not check that site automatically. We will check it by hand."))})}
+f.addEventListener("submit",function(e){e.preventDefault();var m=f.querySelector(".formmsg"),b=f.querySelector("button[type=submit]");m.hidden=false;
+if(f.dataset.live!=="1"){m.textContent="Preview only: this form isn't connected yet, so nothing was sent.";return}
+var site=(f.website.value||"").trim();b.disabled=true;m.textContent="Sending...";
+fetch(f.action,{method:"POST",headers:{Accept:"application/json"},body:new FormData(f)}).then(function(r){return r.json()}).then(function(j){if(j&&j.success){f.reset();m.textContent=site?"Got it. Your website scorecard is below, and the full check comes by email.":"Got it. We'll run your check and email you the results.";showCard(site)}else{throw 0}}).catch(function(){b.disabled=false;m.textContent="That didn't send. Please try again, or email ekawough@gmail.com."});});
+})();</script>
 </div></section>
 <section class="band alt"><div class="wrap">
   <div class="head"><h2>A one-page scorecard you can read in two minutes</h2><p class="lede">This is the format. Your report uses your business, your area and your real results.</p></div>
@@ -179,7 +197,7 @@
   <ol class="steps"><li><h3>Send the form</h3><p>Business name, website, area and what you most want to sell more of.</p></li>
   <li><h3>We run the check</h3><p>Same questions in every tool, logged with screenshots so nothing is made up.</p></li>
   <li><h3>You get the scorecard</h3><p>On a 20-minute call or a short video. Keep it either way.</p></li></ol></div></section>
-<section class="band alt"><div class="wrap narrow faq"><div class="head"><h2>FAQ</h2></div><details><summary>Is it really free?</summary><div class="a"><p>Yes. No card, no contract. If we can't help, we'll say so.</p></div></details><details><summary>What do you need from me?</summary><div class="a"><p>Your business name, website, the cities you serve and the services you most want more of.</p></div></details><details><summary>How long does it take?</summary><div class="a"><p>2 business days. You get the results on a 20-minute call or as a short video.</p></div></details></div></section>
+<section class="band alt"><div class="wrap narrow faq"><div class="head"><h2>FAQ</h2></div><details><summary>Is it really free?</summary><div class="a"><p>Yes. No card, no contract. If we can't help, we'll say so.</p></div></details><details><summary>What do you need from me?</summary><div class="a"><p>Your business name, website, the cities you serve and the services you most want more of.</p></div></details><details><summary>How long does it take?</summary><div class="a"><p>If you give us your website, its scorecard shows on this page a few seconds after you send the form. The full check, with the 20 customer questions and your Google listing, comes by email within 2 business days. You get those results on a 20-minute call or as a short video.</p></div></details></div></section>
 </main>
 <footer><div class="wrap">
   <div class="cols">
