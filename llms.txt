@@ -1,6 +1,6 @@
 # NorthLane AI
 
-> NorthLane AI is a Southern California marketing studio for small and local businesses. It does SEO, GEO (generative engine optimization) and AEO (answer engine optimization), builds fast websites, and sets up lead follow-up in GoHighLevel. Founded and run by Ethan.
+> NorthLane AI is a Southern California marketing studio for small and local businesses. It does SEO, GEO (generative engine optimization) and AEO (answer engine optimization), builds fast websites, and sets up lead follow-up. Founded and run by Ethan.
 
 - Service area: Inland Empire, Orange County, Los Angeles County, San Diego County; remote work anywhere in the US
 - Audience: small, local and service businesses
@@ -11,7 +11,7 @@
 - [Google profile and reviews](https://northlaneai.com/services/google-profile-reviews/): A complete Google Business Profile and a steady stream of real reviews. It's what Maps, Google's AI and ChatGPT all lean on.
 - [AI search visibility (SEO, GEO, AEO)](https://northlaneai.com/services/ai-search-visibility/): Show up when customers search Google, Google Maps, ChatGPT, Gemini and Perplexity for what you sell in your area.
 - [Fast websites](https://northlaneai.com/services/websites/): Fast, simple sites with a page for every service and city, a call button on every screen, and every lead sent to one place you can see.
-- [Lead follow-up and CRM](https://northlaneai.com/services/lead-follow-up/): Missed-call text back, fast replies and review requests in GoHighLevel, so fewer leads go cold.
+- [Lead follow-up and CRM](https://northlaneai.com/services/lead-follow-up/): Missed-call text back, fast replies and review requests, so fewer leads go cold.
 - [Social media management and content](https://northlaneai.com/services/social-media/): Posts and short videos made for your business and published on a steady schedule, so the people who look you up see a business that is open and busy.
 - [Custom tools and automation](https://northlaneai.com/services/custom-tools/): Have a problem nobody sells software for? Tell us what is eating your week and we will build the tool, app or automation that handles it.
 
